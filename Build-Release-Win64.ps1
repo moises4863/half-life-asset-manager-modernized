@@ -18,9 +18,10 @@ if (-not (Test-Path (Join-Path $portable 'HLAM.portable'))) { New-Item -ItemType
 'Installed: launch HLAM.exe or use its shortcut. See LICENSE.md and licenses/.' | Set-Content (Join-Path $installed 'README.txt')
 $csc = 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 $code = (Resolve-Path (Join-Path $PSScriptRoot 'installer\windows\Setup.cs')).Path
+$manifest = (Resolve-Path (Join-Path $PSScriptRoot 'installer\windows\admin.manifest')).Path
 $icon = (Resolve-Path (Join-Path $PSScriptRoot 'src\hlam\hlam.ico')).Path
 $refs = @('/r:System.dll','/r:System.Core.dll','/r:System.Windows.Forms.dll','/r:System.Drawing.dll','/r:Microsoft.CSharp.dll','/r:System.IO.Compression.dll','/r:System.IO.Compression.FileSystem.dll')
-& $csc /nologo /target:winexe /platform:x64 /optimize+ /define:UNINSTALLER "/out:$installed\Uninstall.exe" "/win32icon:$icon" @refs $code
+& $csc /nologo /target:winexe /platform:x64 /optimize+ /define:UNINSTALLER "/win32manifest:$manifest" "/out:$installed\Uninstall.exe" "/win32icon:$icon" @refs $code
 if ($LASTEXITCODE -ne 0) { throw 'Uninstaller compilation failed' }
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $zip = Join-Path $out 'HLAM-Qt6-x64-Portable.zip'
@@ -28,8 +29,12 @@ $payload = Join-Path $out 'staging\payload.zip'
 [IO.Compression.ZipFile]::CreateFromDirectory($portable,$zip,[IO.Compression.CompressionLevel]::Optimal,$false)
 [IO.Compression.ZipFile]::CreateFromDirectory($installed,$payload,[IO.Compression.CompressionLevel]::Optimal,$false)
 $setup = Join-Path $out 'HLAM-Qt6-x64-Setup.exe'
-& $csc /nologo /target:winexe /platform:x64 /optimize+ "/out:$setup" "/win32icon:$icon" "/resource:$payload,HLAM.Payload" @refs $code
-if ($LASTEXITCODE -ne 0) { throw 'Setup compilation failed' }
-$verify = Start-Process -FilePath $setup -ArgumentList '--verify' -WindowStyle Hidden -PassThru -Wait
+# Check the exact packaged payload using the same installer code, but without elevation.
+$verifier = Join-Path $out 'staging\verify-payload.exe'
+& $csc /nologo /target:winexe /platform:x64 /optimize+ "/out:$verifier" "/win32icon:$icon" "/resource:$payload,HLAM.Payload" @refs $code
+if ($LASTEXITCODE -ne 0) { throw 'Verifier compilation failed' }
+$verify = Start-Process -FilePath $verifier -ArgumentList '--verify' -WindowStyle Hidden -PassThru -Wait
 if ($verify.ExitCode -ne 0) { throw 'Setup payload verification failed' }
+& $csc /nologo /target:winexe /platform:x64 /optimize+ "/win32manifest:$manifest" "/out:$setup" "/win32icon:$icon" "/resource:$payload,HLAM.Payload" @refs $code
+if ($LASTEXITCODE -ne 0) { throw 'Setup compilation failed' }
 Get-FileHash $zip,$setup | Format-List Hash,Path

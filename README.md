@@ -10,6 +10,7 @@ An unofficial, free-to-use modernization of [Sam Vanheer's Half-Life Asset Manag
 - Added Light, Dark, and System appearance modes under **Tools > Options > General > Style**.
 - Retained the original model editing panels and optional custom Qt style sheets.
 - Added a portable settings marker and a separate Windows installation wizard.
+- Default x64 installation in Program Files and Windows 10/11 `.mdl` registration.
 
 ## Requirements
 
@@ -32,6 +33,10 @@ The packaging script expects a complete, deployed portable directory containing 
 ```
 
 The Windows installer implementation is in installer/windows/Setup.cs. The upstream Qt Installer Framework scripts are preserved for reference, not used by the new installer.
+
+## Installing on Windows
+
+Run the x64 setup and approve the administrator prompt. The default destination is `%ProgramFiles%\Half-Life Asset Manager Modernized`. Uninstall the previous Modernized build first; the original x86 viewer may remain installed. The setup registers `.mdl` by default. Select **Half-Life Asset Manager (Modernized)** in Settings > Apps > Default apps > `.mdl` to make double-click open this viewer. HLAM does not change existing default choices automatically. To use the portable version, extract the ZIP and run HLAM.exe.
 
 ## Status
 
