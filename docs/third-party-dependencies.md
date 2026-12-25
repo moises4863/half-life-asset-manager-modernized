@@ -27,7 +27,7 @@ Used for message logging.
 
 Vector mathematics and interaction with OpenGL APIs.
 
-* [OpenAL Soft](https://github.com/kcat/openal-soft) - Copyright (c) 2015, Archontis Politis, Copyright (c) 2019, Anis A. Hireche, Copyright (c) 2019, Christopher Robinson, distributed under the BSD 3-Clause.
+* [OpenAL Soft](https://github.com/kcat/openal-soft) - Copyright (c) 2015, Archontis Politis, Copyright (c) 2019, Anis A. Hireche, Copyright (c) 2019, Christopher Robinson, distributed under the GNU Lesser General Public License (see the bundled license).
 
 Used for audio playback.
 
@@ -37,7 +37,7 @@ Used for audio file decoding.
 
 Dependencies included by libnyquist can be found [here](https://github.com/ddiakopoulos/libnyquist/blob/master/COPYING).
 
-* [Qt](https://www.qt.io/) - Copyright 2023 The Qt Company Ltd, distributed under the GNU Lesser General Public License (LGPL) version 2.1.
+* [Qt](https://www.qt.io/) - Copyright 2023 The Qt Company Ltd, distributed under the GNU Lesser General Public License (LGPL) version 3 for the Qt 6 modernization.
 
 Used for the user interface and configuration files.
 

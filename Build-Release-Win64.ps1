@@ -11,7 +11,11 @@ $out = (Resolve-Path $OutputDirectory).Path
 $portable = Join-Path $out 'staging\portable'
 $installed = Join-Path $out 'staging\installed'
 New-Item -ItemType Directory $portable,$installed -Force | Out-Null
-Get-ChildItem $src | Where-Object Name -NotIn @('HLAM-Log.txt','Half-Life Asset Manager.ini') | Copy-Item -Destination $portable -Recurse
+Get-ChildItem $src | Where-Object Name -NotIn @('HLAM-Log.txt','Half-Life Asset Manager.ini','dxcompiler.dll','dxil.dll','opengl32sw.dll') | Copy-Item -Destination $portable -Recurse
+# Include the source repository notices in both Windows distributions.
+New-Item -ItemType Directory (Join-Path $portable 'licenses') -Force | Out-Null
+Copy-Item (Join-Path $PSScriptRoot 'licenses\*') (Join-Path $portable 'licenses') -Recurse -Force
+Copy-Item (Join-Path $PSScriptRoot 'THIRD-PARTY-RUNTIME.md') $portable -Force
 Get-ChildItem $portable | Where-Object Name -ne 'HLAM.portable' | Copy-Item -Destination $installed -Recurse
 if (-not (Test-Path (Join-Path $portable 'HLAM.portable'))) { New-Item -ItemType File (Join-Path $portable 'HLAM.portable') | Out-Null }
 'Portable: extract all files and run HLAM.exe. Keep HLAM.portable, DLLs and plugins alongside the executable. See LICENSE.md and licenses/.' | Set-Content (Join-Path $portable 'README.txt')

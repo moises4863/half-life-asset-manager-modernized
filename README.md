@@ -12,6 +12,10 @@ An unofficial, free-to-use modernization of [Sam Vanheer's Half-Life Asset Manag
 - Added a portable settings marker and a separate Windows installation wizard.
 - Default x64 installation in Program Files and Windows 10/11 `.mdl` registration.
 
+## Downloads
+
+See [Releases](https://github.com/moises4863/half-life-asset-manager-modernized/releases) for the Windows x64 installer, portable ZIP, SHA-256 checksums and corresponding third-party source archives. No separate Qt installation is needed to run the binaries. The app is for GoldSource MDL v10; Source 1 and Source 2 models are not supported.
+
 ## Requirements
 
 Windows 10/11 x64, OpenGL 2.1 or newer, Qt 6.8+ MSVC x64, Visual Studio with desktop C++, CMake 3.25+ and Git. The current development build was locally tested using Qt 6.12.1 and Visual Studio 2026. Other configurations are not yet verified.
@@ -46,7 +50,7 @@ Development preview. Texture rendering and themes were tested on a local Windows
 
 The original [HLAM license](LICENSE.md) permits free use, modification and publication but prohibits sublicensing or selling the software. This is a source-available project, not an OSI-approved open-source relicense. See [third-party dependencies](docs/third-party-dependencies.md), the [Half-Life SDK license](licenses/Valve/LICENSE.txt), and upstream credits.
 
-Qt 6 is used dynamically under its applicable LGPLv3 terms; Qt itself remains separately licensed. Any binary distribution must include the applicable notices and make the corresponding Qt/library sources available as required by their licenses. No private models or game character assets are included in this repository.
+Qt 6 is used dynamically under its applicable LGPLv3 terms; Qt itself remains separately licensed. Any binary distribution must include the applicable notices and make the corresponding Qt/library sources available as required by their licenses. No private models or game character assets are included in this repository. See [runtime license and source information](THIRD-PARTY-RUNTIME.md).
 
 ## Documentation
 
